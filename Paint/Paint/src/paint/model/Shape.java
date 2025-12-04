@@ -3,13 +3,13 @@ package paint.model;
 
 import java.util.HashMap;
 import java.util.Map;
-import javafx.animation.Interpolatable;
 import javafx.geometry.Point2D;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.paint.*;
 
 
-public abstract class Shape implements iShape, java.lang.Cloneable{
+//Fatory Dp: super class that implements iShapeFactory interface to provide overloaded methods for creating shapes
+public abstract class Shape implements iShape, java.lang.Cloneable , paint.controller.iShapeFactory{
     
     private Point2D startPosition;
     private Point2D endPosition;
@@ -19,7 +19,6 @@ public abstract class Shape implements iShape, java.lang.Cloneable{
     private Map properties = new HashMap<String,Double>();
     
     public Shape(){
-        //Variables will be set by the Properties map.
     }
     
     public Shape(Point2D startPos, Point2D endPos , Color strockColor){
@@ -29,14 +28,7 @@ public abstract class Shape implements iShape, java.lang.Cloneable{
         this.fillColor = Color.TRANSPARENT;
         this.topLeft = calculateTopLeft();
     }
-    
-    /*public Shape(Point2D startPos, Point2D endPos, Color strockColor, Color fillColor){
-        this.color = strockColor;
-        this.startPosition = startPos;
-        this.endPosition = endPos;
-        this.fillColor = fillColor;
-    }*/
-    
+      
     @Override
     public void setPosition(Point2D position) {
         this.startPosition = position;
@@ -155,10 +147,10 @@ public abstract class Shape implements iShape, java.lang.Cloneable{
 
     @Override
     public Shape clone() throws CloneNotSupportedException{
-        return cloneShape();
+        return cloneShape(); 
     }
     
-    public Shape cloneShape() throws CloneNotSupportedException {
+    public Shape cloneShape() throws CloneNotSupportedException {  
         Shape temp = null;
         temp = (Shape) super.clone();
         return temp;
